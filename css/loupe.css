@@ -204,23 +204,10 @@
     font-size: 0.8rem;
 }
 
-.lb-roll {
-    color: var(--chinagraph-yellow);
-    font-weight: 700;
-}
-
-.lb-sep {
-    color: var(--text-subtle);
-}
-
 .lb-series {
     color: var(--text-pure);
     font-weight: 600;
     text-transform: uppercase;
-}
-
-.lb-frame-tag {
-    color: var(--text-muted);
 }
 
 .lightbox-actions {
@@ -379,7 +366,6 @@
         max-width: 95vw;
     }
     .lightbox-footer {
-        grid-template-columns: 1fr;
         gap: 0.8rem;
         padding-top: 0.8rem;
         max-height: 38vh;

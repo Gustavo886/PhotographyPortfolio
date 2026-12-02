@@ -8,7 +8,6 @@ export class OpticalLoupe {
     constructor() {
         this.loupeEl = null;
         this.lensGlass = null;
-        this.currentFrame = null;
         this.targetImg = null;
         this.active = false;
         this.enabled = true; // Global toggle
@@ -17,7 +16,6 @@ export class OpticalLoupe {
         this.mouse = { x: 0, y: 0 };
         this.pos = { x: 0, y: 0 };
         this.lerpFactor = 0.22; // Snappy yet physical
-        this.animId = null;
 
         this.initDOM();
         this.bindEvents();
@@ -71,12 +69,12 @@ export class OpticalLoupe {
 
                 this.loupeEl.style.transform = `translate3d(${this.pos.x}px, ${this.pos.y}px, 0)`;
             }
-            this.animId = requestAnimationFrame(loop);
+            requestAnimationFrame(loop);
         };
         loop();
     }
 
-    attachToFrame(frameData, projectData, frameElement) {
+    attachToFrame(frameElement) {
         if (!this.enabled) return;
 
         if (!frameElement) {
@@ -87,7 +85,6 @@ export class OpticalLoupe {
         const img = frameElement.querySelector('.negative-image');
         if (!img) return;
 
-        this.currentFrame = frameData;
         this.targetImg = img;
         this.active = true;
         this.loupeEl.classList.add('visible');
@@ -124,7 +121,6 @@ export class OpticalLoupe {
 
     hide() {
         this.active = false;
-        this.currentFrame = null;
         this.targetImg = null;
         if (this.loupeEl) {
             this.loupeEl.classList.remove('visible');

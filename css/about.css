@@ -169,59 +169,10 @@
     color: var(--text-pure);
 }
 
-.about-quote {
-    font-family: var(--font-heading);
-    font-size: 1.35rem;
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--text-high);
-    border-left: 2px solid var(--chinagraph-red);
-    padding-left: 1.2rem;
-    margin: 0.4rem 0;
-}
-
-.about-quote-author {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-subtle);
-    letter-spacing: 0.15em;
-    margin-top: 0.5rem;
-    font-style: normal;
-}
-
 .about-body {
     font-size: 0.96rem;
     line-height: 1.7;
     color: var(--text-muted);
-}
-
-.about-spec-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-top: 1rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--border-dim);
-}
-
-.about-spec-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-}
-
-.about-spec-label {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-subtle);
-    letter-spacing: 0.1em;
-}
-
-.about-spec-val {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-high);
 }
 
 /* Responsive Rules for Mobile/Tablet */

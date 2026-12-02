@@ -209,11 +209,6 @@
     scroll-margin: 1rem;
 }
 
-.film-frame.is-hero {
-    /* Subtle glow for curated hero shots */
-    box-shadow: 0 0 0 1px rgba(230, 57, 70, 0.35);
-}
-
 .frame-negative-window {
     position: relative;
     width: 100%;

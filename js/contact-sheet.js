@@ -3,10 +3,12 @@
  * Renders authentic 35mm film negative strips on a darkroom light table.
  */
 
-import { projects } from './data.js?v=7';
+import { projects } from './data.js?v=8';
 
 export function renderContactSheet(container, onSelectFrame, onFrameHover) {
     container.innerHTML = '';
+
+    const totalFrames = projects.reduce((sum, p) => sum + p.frames.length, 0);
 
     // Contact Sheet Control & Info Header
     const lightTableHeader = document.createElement('div');
@@ -17,9 +19,9 @@ export function renderContactSheet(container, onSelectFrame, onFrameHover) {
             <span class="light-title">DARKROOM LIGHT TABLE • 35MM ARCHIVE</span>
         </div>
         <div class="light-table-stats">
-            <span>5 ROLLS</span>
+            <span>${projects.length} ROLLS</span>
             <span>•</span>
-            <span>15 FRAMES</span>
+            <span>${totalFrames} FRAMES</span>
         </div>
         <div class="light-table-actions">
             <span class="loupe-guide-pill">HOVER FOR 2.5X LOUPE</span>
@@ -58,7 +60,7 @@ export function renderContactSheet(container, onSelectFrame, onFrameHover) {
                     <!-- Bottom Sprocket Edge -->
                     <div class="film-edge film-edge-bottom">
                         <div class="sprocket-track">
-                            ${generateBottomSprocketTrack(project.filmStock, project.frames)}
+                            ${generateBottomSprocketTrack(project.frames)}
                         </div>
                     </div>
                 </div>
@@ -73,13 +75,13 @@ export function renderContactSheet(container, onSelectFrame, onFrameHover) {
             frameEl.addEventListener('click', (e) => {
                 e.preventDefault();
                 if (foundFrame && onSelectFrame) {
-                    onSelectFrame(foundFrame, project);
+                    onSelectFrame(foundFrame);
                 }
             });
 
             if (onFrameHover) {
-                frameEl.addEventListener('mouseenter', () => onFrameHover(foundFrame, project, frameEl));
-                frameEl.addEventListener('mouseleave', () => onFrameHover(null, null, null));
+                frameEl.addEventListener('mouseenter', () => onFrameHover(frameEl));
+                frameEl.addEventListener('mouseleave', () => onFrameHover(null));
             }
         });
 
@@ -135,7 +137,7 @@ function generateSprocketTrack(filmStock, count) {
     return html;
 }
 
-function generateBottomSprocketTrack(filmStock, frames) {
+function generateBottomSprocketTrack(frames) {
     const totalSprockets = frames.length * 8;
     let html = '';
 

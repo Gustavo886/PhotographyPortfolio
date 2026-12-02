@@ -360,16 +360,15 @@ def generate_data_snippet(results: Sequence[ProcessedResult], project_slug: str 
     folder = sanitize_project_slug(project_slug) or "<project>"
     entries = []
     for idx, r in enumerate(results, start=1):
-        w, h = r.full_size
-        aspect = "3/2" if w >= h else "2/3"
         entry = {
             "id": f"{folder[:2]}-{idx:02d}",
             "frameNum": f"{idx:02d}",
             "src": f"assets/photos/{folder}/{r.filename}",
             "thumb": f"assets/thumbnails/{folder}/{r.filename}",
-            "aspectRatio": aspect,
             "title": r.title,
             "caption": "",
+            "lens": "",
+            "exposure": "",
         }
         entries.append(json.dumps(entry, indent=4, ensure_ascii=False))
     return ",\n".join(entries)

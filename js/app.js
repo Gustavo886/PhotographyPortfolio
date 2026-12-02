@@ -3,10 +3,9 @@
  * Gustavo Martinez — 35mm Contact Sheet Portfolio
  */
 
-import { siteConfig } from './data.js?v=7';
-import { renderContactSheet } from './contact-sheet.js?v=7';
-import { OpticalLoupe } from './loupe.js?v=7';
-import { Lightbox } from './lightbox.js?v=7';
+import { renderContactSheet } from './contact-sheet.js?v=8';
+import { OpticalLoupe } from './loupe.js?v=8';
+import { Lightbox } from './lightbox.js?v=8';
 
 class App {
     constructor() {
@@ -45,18 +44,16 @@ class App {
     render() {
         if (!this.mainContainer) return;
 
-        document.body.classList.add('view-contact-sheet');
-
         // Callback when user clicks a frame (opens museum lightbox)
-        const onSelectFrame = (frame, project) => {
+        const onSelectFrame = (frame) => {
             this.loupe.hide();
-            this.lightbox.open(frame, project);
+            this.lightbox.open(frame);
         };
 
         // Callback for 2.5x loupe hover
-        const onFrameHover = (frame, project, frameEl) => {
+        const onFrameHover = (frameEl) => {
             if (frameEl) {
-                this.loupe.attachToFrame(frame, project, frameEl);
+                this.loupe.attachToFrame(frameEl);
             } else {
                 this.loupe.hide();
             }

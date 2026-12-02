@@ -3,13 +3,11 @@
  * Museum-quality darkroom modal with series title and caption.
  */
 
-import { projects } from './data.js?v=7';
+import { projects } from './data.js?v=8';
 
 export class Lightbox {
     constructor() {
         this.modalEl = null;
-        this.currentFrame = null;
-        this.currentProject = null;
         this.allFramesList = []; // Flattened list for sequential navigation
         this.currentIndex = -1;
         this.isOpen = false;
@@ -62,7 +60,6 @@ export class Lightbox {
 
                     <div class="lightbox-image-wrap">
                         <img src="" alt="" id="lb-main-image" class="lightbox-main-img">
-                        <div class="lightbox-grain-overlay"></div>
                     </div>
 
                     <button class="lb-nav-btn lb-next-btn" id="lb-next-btn" title="Next frame (Right arrow)">
@@ -135,9 +132,7 @@ export class Lightbox {
         }, { passive: true });
     }
 
-    open(frame, project) {
-        this.currentFrame = frame;
-        this.currentProject = project;
+    open(frame) {
         this.currentIndex = this.allFramesList.findIndex(item => item.frame.id === frame.id);
         this.isOpen = true;
         this.modalEl.classList.add('is-open');
@@ -150,8 +145,6 @@ export class Lightbox {
         if (this.currentIndex < 0 || this.currentIndex >= this.allFramesList.length) return;
 
         const { frame, project } = this.allFramesList[this.currentIndex];
-        this.currentFrame = frame;
-        this.currentProject = project;
 
         // Elements
         const img = this.modalEl.querySelector('#lb-main-image');

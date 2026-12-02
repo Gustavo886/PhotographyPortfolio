@@ -5,17 +5,12 @@
 
 :root {
     --bg-canvas: #040404;
-    --bg-surface: #090a0d;
-    --bg-light-table: #0c0d12;
     --border-dim: rgba(255, 255, 255, 0.08);
-    --border-medium: rgba(255, 255, 255, 0.18);
     
     --text-pure: #ffffff;
-    --text-high: #e2e2e2;
     --text-muted: #848484;
     --text-subtle: #4a4a4a;
 
-    --chinagraph-red: #e63946;
     --chinagraph-yellow: #ffb703;
     --film-amber: #e8a838;
 
@@ -24,7 +19,6 @@
     --font-mono: 'Courier Prime', 'SF Mono', Consolas, monospace;
 
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* Base Reset */
@@ -151,25 +145,6 @@ body.lightbox-locked {
     gap: 1.6rem;
 }
 
-.archive-status-tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-subtle);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.archive-status-tag .status-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #10b981;
-    margin-right: 6px;
-    box-shadow: 0 0 8px #10b981;
-}
-
-
 /* ==========================================================================
    Main Viewport & Transitions
    ========================================================================== */
@@ -178,11 +153,6 @@ body.lightbox-locked {
     width: 100%;
     min-height: calc(100vh - 120px);
     transition: opacity 0.18s ease, transform 0.18s ease;
-}
-
-#main-viewport.mode-transitioning {
-    opacity: 0;
-    transform: translateY(6px);
 }
 
 /* Footer Information */
