@@ -92,8 +92,8 @@ export class OpticalLoupe {
         this.active = true;
         this.loupeEl.classList.add('visible');
 
-        // Set high-res background source
-        const src = img.getAttribute('src');
+        // Set high-res background source (falls back to img src if no zoom src)
+        const src = img.dataset.zoomSrc || img.getAttribute('src');
         this.lensGlass.style.backgroundImage = `url("${src}")`;
     }
 

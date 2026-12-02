@@ -3,7 +3,7 @@
  * Renders authentic 35mm film negative strips on a darkroom light table.
  */
 
-import { projects } from './data.js?v=6';
+import { projects } from './data.js?v=7';
 
 export function renderContactSheet(container, onSelectFrame, onFrameHover) {
     container.innerHTML = '';
@@ -94,7 +94,7 @@ function renderFilmFrame(frame, project) {
         <div class="film-frame" data-frame-id="${frame.id}" data-frame-num="${frame.frameNum}">
             <div class="frame-negative-window">
                 <img 
-                    src="${frame.src}" 
+                    src="${frame.thumb || frame.src}" 
                     alt="${frame.title}" 
                     class="negative-image" 
                     loading="lazy"

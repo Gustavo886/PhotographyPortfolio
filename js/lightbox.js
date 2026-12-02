@@ -3,7 +3,7 @@
  * Museum-quality darkroom modal with series title and caption.
  */
 
-import { projects } from './data.js?v=6';
+import { projects } from './data.js?v=7';
 
 export class Lightbox {
     constructor() {

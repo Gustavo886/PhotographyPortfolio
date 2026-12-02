@@ -3,10 +3,10 @@
  * Gustavo Martinez — 35mm Contact Sheet Portfolio
  */
 
-import { siteConfig } from './data.js?v=6';
-import { renderContactSheet } from './contact-sheet.js?v=6';
-import { OpticalLoupe } from './loupe.js?v=6';
-import { Lightbox } from './lightbox.js?v=6';
+import { siteConfig } from './data.js?v=7';
+import { renderContactSheet } from './contact-sheet.js?v=7';
+import { OpticalLoupe } from './loupe.js?v=7';
+import { Lightbox } from './lightbox.js?v=7';
 
 class App {
     constructor() {

@@ -63,6 +63,27 @@ contact-sheet-portfolio/
 
 ---
 
+## Photo Optimizer & Thumbnail Tool
+
+Prepare new photographs for the site without modifying your original files:
+
+- **Full web images**: `2048px` long edge, progressive JPEG (`quality=85`), auto-oriented from EXIF, ICC profile preserved
+- **Contact sheet thumbnails**: `800px` long edge, progressive JPEG (`quality=80`)
+- **Output location**: Saved as copies into `processed_output/photos/` and `processed_output/thumbnails/` (git-ignored) so you can review and move them into `assets/` manually.
+
+### Ways to Run
+1. **macOS Finder Picker (double-click)**: Double-click `scripts/Process Photos.command` in Finder to pick images, enter an optional project folder name, and automatically open `processed_output/`.
+2. **Interactive Terminal**:
+   ```bash
+   python3 scripts/process_photos.py
+   ```
+3. **CLI with files or folders**:
+   ```bash
+   python3 scripts/process_photos.py ~/Pictures/my_exports/ --project japan
+   ```
+
+---
+
 ## Deploying to GitHub Pages
 
 1. Push to your repository:
